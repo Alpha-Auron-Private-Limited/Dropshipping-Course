@@ -1,0 +1,40 @@
+/* Light creamy green / white / black theme. Loaded after base.css.
+   In the original markup "ink" = page background and "white" = foreground. */
+:root{
+  --color-ink:#f5f8ea; --color-charcoal:#ffffff; --color-white:#0b0f0a; --color-black:#0b0f0a;
+  --color-mute:#46523f; --color-brand:#2f6b3a; --color-electric:#3f7d4a; --color-emerald:#2f6b3a;
+  --color-emerald-300:#2f6b3a; --color-emerald-400:#2f6b3a; --color-green-400:#55895a; --color-violet-400:#2f6b3a;
+  --color-amber-100:#173d20; --color-amber-200:#1f4d2a; --color-amber-300:#2f6b3a; --color-amber-400:#55895a;
+  --color-red-300:#0b0f0a; --color-red-400:#0b0f0a;
+  color-scheme:light;
+}
+html{background:#f5f8ea}
+::selection{background:#cfe3b8;color:#0b0f0a}
+
+/* Cream/white text on solid green or black surfaces */
+.bg-emerald,.bg-brand,.from-emerald,.from-brand:not(.from-brand\/25),.bg-black,.bg-black\/70{
+  --color-white:#ffffff; --color-ink:#ffffff; --color-mute:#e3ecd8;
+}
+.bg-emerald,.from-emerald,.bg-brand{color:var(--color-white)}
+.bg-emerald.text-ink,.from-emerald.text-ink,.bg-brand.text-ink{color:#fff}
+.bg-black{--color-emerald-300:#cfe3b8;--color-emerald-400:#cfe3b8;--color-amber-300:#cfe3b8}
+/* Solid light buttons/badges keep black text */
+.bg-white{--color-white:#ffffff; --color-ink:#0b0f0a}
+.bg-white:not(.cert){border:1px solid #2f6b3a40}
+/* Certificates remain printed white cards */
+.cert{--color-white:#ffffff; --color-ink:#0b0f0a; border:1px solid #2f6b3a30}
+
+.gradient-text{color:transparent;background:linear-gradient(90deg,#2f6b3a,#0b0f0a 50%,#2f6b3a);-webkit-background-clip:text;background-clip:text}
+.gradient-border{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#2f6b3a,#b9d3a0,#2f6b3a) border-box}
+.grid-bg{background-image:linear-gradient(#2f6b3a14 1px,#0000 1px),linear-gradient(90deg,#2f6b3a14 1px,#0000 1px)}
+.aurora{background:radial-gradient(40% 40% at 20% 25%,#b9d99a66,#0000 70%),radial-gradient(35% 40% at 80% 30%,#d5e9bd88,#0000 70%),radial-gradient(35% 35% at 55% 85%,#c5dfaa66,#0000 70%)}
+/* Product photography backdrop: soften the dark studio shot for the light page */
+img[alt^="Illustrative e-commerce brand packaging"]{filter:brightness(1.15) saturate(.8)}
+
+/* White labels on green gradient buttons and banners */
+.from-brand:not(.gradient-text){color:#fff}
+/* White plate so the red/black company logo reads on the black footer */
+img[alt="Alpha Auron Private Limited"]{background:#fff;border-radius:14px;padding:8px}
+
+/* Primary buttons and the floating call button: white on green */
+.btn-primary,.btn-primary.text-ink,.bg-electric,.bg-electric.text-ink{color:#fff}
